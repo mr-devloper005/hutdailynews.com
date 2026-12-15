@@ -510,9 +510,6 @@ function EditorialHome({
                         </span>
                         <span className="flex items-center gap-2">
                           {post.authorName && <span>{post.authorName}</span>}
-                          {post.publishedAt && (
-                            <span>{new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
-                          )}
                         </span>
                       </div>
                     </div>

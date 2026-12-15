@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Calendar, ChevronRight, FileText, Globe2 } from 'lucide-react'
+import { ChevronRight, FileText, Globe2 } from 'lucide-react'
 import { NavbarShell } from '@/components/shared/navbar-shell'
 import { Footer } from '@/components/shared/footer'
 import { fetchTaskPosts } from '@/lib/task-data'
@@ -38,11 +38,6 @@ function getCategory(post: SitePost): string {
   return typeof tag === 'string' ? tag : 'Press Release'
 }
 
-function formatDate(date?: string | null) {
-  if (!date) return ''
-  return new Date(date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
-}
-
 // ── Featured hero card (wide, top of page) ────────────────────────────────────
 function HeroCard({ post }: { post: SitePost }) {
   return (
@@ -66,7 +61,6 @@ function HeroCard({ post }: { post: SitePost }) {
         )}
         <div className="mt-3 flex items-center gap-3 text-xs text-white/60">
           {post.authorName && <span className="flex items-center gap-1"><Globe2 className="h-3.5 w-3.5" />{post.authorName}</span>}
-          {post.publishedAt && <span className="flex items-center gap-1"><Calendar className="h-3.5 w-3.5" />{formatDate(post.publishedAt)}</span>}
         </div>
       </div>
     </Link>
@@ -98,12 +92,6 @@ function PostCard({ post }: { post: SitePost }) {
           <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-neutral-500">{post.summary}</p>
         )}
         <div className="mt-auto flex items-center justify-between pt-4 text-xs text-neutral-400">
-          {post.publishedAt && (
-            <span className="flex items-center gap-1">
-              <Calendar className="h-3.5 w-3.5" />
-              {formatDate(post.publishedAt)}
-            </span>
-          )}
           {post.authorName && (
             <span className="flex items-center gap-1 max-w-[140px] truncate">
               <Globe2 className="h-3.5 w-3.5 shrink-0" />
@@ -133,9 +121,6 @@ function TrendingItem({ post, index }: { post: SitePost; index: number }) {
         <p className="mt-0.5 line-clamp-2 text-sm font-semibold leading-snug text-neutral-800 group-hover:text-[#1a1f36] transition-colors">
           {post.title}
         </p>
-        {post.publishedAt && (
-          <p className="mt-1 text-xs text-neutral-400">{formatDate(post.publishedAt)}</p>
-        )}
       </div>
     </Link>
   )
